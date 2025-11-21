@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Catálogo de vehículos</title>
+    <style>
+      body { font-family: Arial; margin: 20px; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+      th { background-color: #eee; }
+    </style>
+  </head>
+  <body>
+    <h1>Catálogo de vehículos</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Marca</th><th>Modelo</th><th>Año</th>
+          <th>Combustible</th><th>Transmisión</th><th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in vehicles %}
+        <tr>
+          <td>{{ v.id }}</td>
+          <td>{{ v.brand }}</td>
+          <td>{{ v.model }}</td>
+          <td>{{ v.year }}</td>
+          <td>{{ v.fuel }}</td>
+          <td>{{ v.transmission }}</td>
+          <td>{{ "%.2f"|format(v.price) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>
